@@ -50,5 +50,12 @@ namespace WebShopDemo.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(Guid Id)
+        {
+            await productService.Delete(Id);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

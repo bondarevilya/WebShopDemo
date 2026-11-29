@@ -21,7 +21,7 @@ namespace WebShopDemo.Grpc.Services
             result.Items.AddRange(products.Select(p => new ProductItem()
             {
                 Name = p.Name,
-                Id = p.ID.ToString(),
+                Id = p.Id.ToString(),
                 Price = (double)p.Price,
                 Quantity = p.Quantity
             }));

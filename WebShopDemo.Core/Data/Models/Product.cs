@@ -26,5 +26,8 @@ namespace WebShopDemo.Core.Data.Models
         [Required]
         [Comment("Products in stock")]
         public int Quantity { get; set; }
+
+        [Comment("Indicates if the product is active")]
+        public bool IsActive { get; set; } = true;
     }
 }

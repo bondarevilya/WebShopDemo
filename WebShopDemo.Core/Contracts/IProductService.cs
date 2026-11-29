@@ -14,5 +14,7 @@ namespace WebShopDemo.Core.Contracts
         Task<IEnumerable<ProductDto>> GetAll();
 
         Task Add(ProductDto productDto);
+
+        Task Delete(Guid Id);
     }
 }

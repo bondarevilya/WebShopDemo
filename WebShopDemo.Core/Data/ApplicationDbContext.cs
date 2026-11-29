@@ -21,5 +21,6 @@ namespace WebShopDemo.Core.Data
         }
 
         public DbSet<Product> Products { get; set; }
+        
     }
 }

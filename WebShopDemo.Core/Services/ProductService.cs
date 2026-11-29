@@ -49,13 +49,27 @@ namespace WebShopDemo.Core.Services
             //await context.SaveChangesAsync();
         }
 
+        public async Task Delete(Guid Id)
+        {
+            var product = await repo.All<Product>()
+                .FirstOrDefaultAsync(p => p.Id == Id);
+             if(product != null)
+            {
+                product.IsActive = false;
+
+                await repo.SaveChangesAsync();
+            }
+        }
+
         /// <summary>
         /// Get all products
         /// </summary>
         /// <returns>List of products</returns>
         public async Task<IEnumerable<ProductDto>> GetAll()
         {
-            return await repo.AllReadonly<Product>().Select(p => new ProductDto()
+            return await repo.AllReadonly<Product>()
+            .Where(p => p.IsActive)
+            .Select(p => new ProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,

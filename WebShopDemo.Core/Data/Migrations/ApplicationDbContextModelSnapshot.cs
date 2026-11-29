@@ -278,6 +278,11 @@ namespace WebShopDemo.Core.Data.Migrations
                         .HasColumnName("id")
                         .HasComment("Primary key");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active")
+                        .HasComment("Indicates if the product is active");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
